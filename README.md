@@ -8,6 +8,10 @@ This repo contains code and documentation to simulate, analyze, and visualize sm
 ## About
 
 Perlin Noise is a type of **gradient noise** used extensively in computer graphics, procedural textures, and simulations.  
+<p align="center">
+  <img src="out/perlin.png" alt="Perlin Noise Example" width="400"/>
+  <img src="out/fractalA.png" alt="Perlin Noise Example" width="400"/>
+</p>
 This project aims to:  
 
 * Generate 2D Perlin Noise and Fractal Perlin Noise using Python
