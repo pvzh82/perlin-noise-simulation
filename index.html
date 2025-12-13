@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    img {
+      max-width: 600px;
+      margin: 20px 0;
+    }
+  </style>
+  <body>
+    <img src="out/fractal.png" alt="" id="myimage2" />
+    <img src="out/radial.png" alt="" id="myimage" />
+
+    <table id="resultsTable">
+      <thead>
+        <tr id="headerRow"></tr>
+      </thead>
+      <tbody id="bodyRows"></tbody>
+    </table>
+    <script>
+      // Fetch and parse CSV
+      fetch("out/results.csv")
+        .then((response) => response.text())
+        .then((data) => {
+          const lines = data.trim().split("\n");
+          const headers = lines[0].split(",");
+
+          // Build header row
+          const headerRow = document.getElementById("headerRow");
+          headers.forEach((h) => {
+            const th = document.createElement("th");
+            th.textContent = h.trim();
+            headerRow.appendChild(th);
+          });
+
+          // Build body rows
+          const bodyRows = document.getElementById("bodyRows");
+          for (let i = 1; i < lines.length; i++) {
+            const cells = lines[i].split(",");
+            const tr = document.createElement("tr");
+            cells.forEach((cell, idx) => {
+              const td = document.createElement("td");
+              const header = headers[idx].trim();
+              let value = cell.trim();
+
+              // Format decimal columns to 4 places
+              if (["beta", "r_value", "D"].includes(header)) {
+                const num = parseFloat(value);
+                if (!isNaN(num)) {
+                  value = num.toFixed(4);
+                }
+              }
+
+              td.textContent = value;
+              tr.appendChild(td);
+            });
+            bodyRows.appendChild(tr);
+          }
+        })
+        .catch((err) => console.error("Error loading CSV:", err));
+    </script>
+  </body>
+</html>
