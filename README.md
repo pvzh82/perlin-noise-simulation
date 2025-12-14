@@ -30,7 +30,5 @@ This project aims to:
 * Visualization of noise patterns with Matplotlib  
 * Modular Python code for experimentation and learning  
 
----
 
-## Project Structure
 
